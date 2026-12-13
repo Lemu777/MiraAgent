@@ -27,7 +27,7 @@
 | **Mira-E2B-v2** | Gemma | 2.6B | 9/10 | 9/10 | 1.5 s |
 | **Mira-12B** | Gemma | 12.9B | 6/10 | 7/10 | 1.7 s |
 
-\* 内部 10 题中文 Agent 评测（闲聊 / 角色扮演 / 知识 / 指令遵循 / 常识问答 / 长上下文 / 5 项工具调用任务），单卡 NVIDIA H20，llama.cpp。逐题原始记录见 [`evaluation/bench/`](evaluation/bench/)，完整 HTML 报告见 [`evaluation/REPORT.html`](evaluation/REPORT.html)。
+\* 内部 10 题中文 Agent 评测（闲聊 / 角色扮演 / 知识 / 指令遵循 / 常识问答 / 长上下文 / 5 项工具调用任务），单卡 NVIDIA H20，llama.cpp。产线代号 `e2ba`/`e2bb` 对应 **Mira-E2B-v1**/**Mira-E2B-v2**。逐题原始记录见 [`evaluation/bench/`](evaluation/bench/)，完整 HTML 报告见 [`evaluation/REPORT.html`](evaluation/REPORT.html)。
 
 ## 快速开始
 

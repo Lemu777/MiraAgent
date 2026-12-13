@@ -5,11 +5,11 @@
 import argparse, glob, html, json, os, re, time
 
 G = '/root/autodl-tmp/g2b'
-MODELS = [('e2ba', 'e2b-reverse', 'Gemma4-E2B (coder 反解)'),
-          ('e2bb', '<base>', 'Gemma4-E2B'),
-          ('4b', '<base>', 'AgentCPM-Explore 4.4B'),
-          ('9b', 'mimo-9b-heretic', 'MiMo-V2.6-9B (heretic)'),
-          ('12b', 'flagship-12b-v2', 'Gemma4-12B agentic V2')]
+MODELS = [('e2ba', 'Gemma4', 'E2B-v1 · Gemma4 架构 2.6B'),
+          ('e2bb', 'Gemma4', 'E2B-v2 · Gemma4 架构 2.6B'),
+          ('4b', 'Qwen3', '4B · Qwen3 架构 4.4B'),
+          ('9b', 'Qwen3.5', '9B · Qwen3.5 架构 8.8B'),
+          ('12b', 'Gemma4', '12B · Gemma4 架构旗舰 12.9B')]
 TRACKS = [('W1', '长篇校对/文风保真'), ('W2', '小说改写'), ('K', '多轮工具对话'),
           ('L', '逻辑推理'), ('M', '数学'), ('T', '技术问答'), ('A', '通用助手'),
           ('GS', '结构化长文')]
@@ -105,7 +105,7 @@ def data_section():
 <div class="grid">
   <div class="kpi"><b>{tot_n:,}</b><span>合成样本总数</span></div>
   <div class="kpi"><b>{tot_tok:,}</b><span>合成 tokens 总数</span></div>
-  <div class="kpi"><b>27B</b><span>教师 Qwen3.8-27B-Opus-Distill-v2 (Q5_K_M)</span></div>
+  <div class="kpi"><b>27B</b><span>教师 Qwen 27B 级 (Q5_K_M)</span></div>
 </div>
 <div class="card"><table><tr><th>轨</th><th>内容</th><th>样本</th><th>tokens</th><th>状态</th></tr>{''.join(rows)}</table></div>
 <h3>最终训练集（去重 / 黑名单 / MinHash 近重门禁后）</h3>
@@ -197,9 +197,9 @@ def main():
     a = ap.parse_args()
     doc = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gemma2B 项目总汇报 · H20</title><style>{CSS}</style></head><body><div class="wrap">
+<title>MiraAgent 项目总汇报 · H20</title><style>{CSS}</style></head><body><div class="wrap">
 <h1>五模型 Agent 化蒸馏训练 · 总汇报</h1>
-<div class="meta">硬件 NVIDIA H20-NVLink 96GB ｜ 教师 Qwen3.8-27B-Opus-Distill-v2 ｜ 学生 e2ba / e2bb / 4b / 9b / 12b ｜ 生成于 {time.strftime('%Y-%m-%d %H:%M:%S')}</div>
+<div class="meta">硬件 NVIDIA H20-NVLink 96GB ｜ 教师 Qwen 27B 级 ｜ 学生 Mira-E2B-v1/v2 · Mira-4B/9B/12B ｜ 生成于 {time.strftime('%Y-%m-%d %H:%M:%S')}</div>
 {data_section()}{train_section()}{bench_section()}{deliver_section()}
 <div class="meta" style="margin-top:40px">本报告由 gen_report.py 依据训练日志 / loss jsonl / benchmark JSON 自动生成，所有数字均为实测落盘数据。</div>
 </div></body></html>"""

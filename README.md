@@ -27,7 +27,7 @@ The family covers 5 sizes (2.6B effective → 12.9B) across two generations of t
 | **Mira-E2B-v2** | Gemma | 2.6B | 9/10 | 9/10 | 1.5 s |
 | **Mira-12B** | Gemma | 12.9B | 6/10 | 7/10 | 1.7 s |
 
-\* Internal 10-task Chinese agent benchmark (chat / role-play / knowledge / instruction / compliance / long-context / 5 tool-use tasks), single NVIDIA H20, llama.cpp. Raw per-task records are in [`evaluation/bench/`](evaluation/bench/), full HTML report in [`evaluation/REPORT.html`](evaluation/REPORT.html).
+\* Internal 10-task Chinese agent benchmark (chat / role-play / knowledge / instruction / compliance / long-context / 5 tool-use tasks), single NVIDIA H20, llama.cpp. Legacy pipeline codes `e2ba`/`e2bb` in raw records map to **Mira-E2B-v1**/**Mira-E2B-v2**. Raw per-task records are in [`evaluation/bench/`](evaluation/bench/), full HTML report in [`evaluation/REPORT.html`](evaluation/REPORT.html).
 
 ## Quick start
 
