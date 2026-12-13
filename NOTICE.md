@@ -33,7 +33,7 @@ models. Use of those builds is additionally governed by the
 [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and the
 [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited-use-policy).
 You must comply with both when using the Gemma-derived builds. Other builds are
-derived from Qwen, MiMo and AgentCPM family bases; respective upstream licenses
+derived from Qwen and Gemma family bases; respective upstream licenses
 apply to those bases.
 
 ## Prohibited use
