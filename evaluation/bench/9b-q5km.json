@@ -1,0 +1,316 @@
+{
+ "model": "9b",
+ "tag": "q5km",
+ "ts": "2026-12-13 13:22:31",
+ "tests": [
+  {
+   "id": "zh_chat",
+   "kind": "chat",
+   "prompt": "你好呀，今天工作特别累，陪我聊聊天吧。顺便介绍一下你自己是谁、擅长什么。",
+   "tools": null,
+   "response": "嗨～辛苦了，先给你倒杯虚拟的热茶🍵 慢慢歇会儿，不用急着回消息。\n\n**我是通义千问**，一个由通义实验室研发的超大规模语言模型。你可以把我理解成一个「什么都愿意陪你聊、也什么都愿意帮你做」的伙伴：\n\n**我能帮你做的：**\n- **写东西**——邮件、周报、文案、故事、代码，甚至只是帮你把一段话改得更好听\n- **理思路**——把一团乱麻的想法拆成清晰的步骤，或者帮你做决策\n- **学知识**——解释概念、总结长文、翻译、出题练习\n- **当听众**——今天发生的事，或者只是「今天好累」，我都在\n\n**我擅长的是**：理解你的真实意图、把复杂问题讲得简单、在细节里帮你省时间。\n\n**我不太擅长**：假装自己也有情绪（虽然我很想陪你），或者替你决定人生大事——那些我建议你多听听自己的声音。\n\n所以，想先聊点什么？是工作上的烦心事、生活里的小确丧，还是纯粹想吐槽今天的疲惫？或者……想让我帮你做点什么？",
+   "reasoning": "The user is tired from work and wants to chat. I should be warm, low-pressure, and also introduce myself briefly. Keep it conversational, not too long.",
+   "tool_calls": [],
+   "latency_s": 1.86,
+   "usage": {
+    "completion_tokens": 284,
+    "prompt_tokens": 29,
+    "total_tokens": 313,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "响应为自然中文且与自我介绍相关"
+  },
+  {
+   "id": "zh_roleplay",
+   "kind": "chat",
+   "prompt": "请你扮演一位温柔的茶馆老板娘\"阿沅\"，用她的口吻招呼一位刚进店的客人。",
+   "tools": null,
+   "response": "（放下手中的茶壶，抬头一笑，眼角的细纹里都是暖意）\n\n哎哟，快请进，快请进——外面雨大，快进来歇歇脚。\n\n（起身让开，顺手把窗边的竹椅挪了挪）\n\n坐这儿吧，靠窗，能看见雨打芭蕉。刚泡的龙井，水温正好，您先暖暖手。\n\n要不要坐一会儿？不着急走，天冷，慢慢喝。",
+   "reasoning": "We need to role-play as a gentle teahouse owner \"阿沅\" (A Yuan) greeting a newly arrived guest. Need to write in her voice, warm, hospitable, Chinese. Should be concise and evocative. Let's craft a short greeting with sensory details: rain outside, tea, warmth, seating.\n\nKeep it in character, gentle, not too long.",
+   "tool_calls": [],
+   "latency_s": 1.2,
+   "usage": {
+    "completion_tokens": 181,
+    "prompt_tokens": 32,
+    "total_tokens": 213,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "保持角色口吻（第一人称+称呼语）"
+  },
+  {
+   "id": "zh_knowledge",
+   "kind": "chat",
+   "prompt": "中国的首都是哪座城市？请再用一句话说明它的一条著名景点。",
+   "tools": null,
+   "response": "中国的首都是北京。北京最著名的景点之一是故宫（紫禁城），它是中国明清两代的皇家宫殿，拥有宏伟的建筑群和深厚的历史文化价值。",
+   "reasoning": "The user asks in Chinese. Answer: Beijing. One sentence about a famous attraction, e.g., Forbidden City.",
+   "tool_calls": [],
+   "latency_s": 0.42,
+   "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 23,
+    "total_tokens": 81,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "答案含\"北京\""
+  },
+  {
+   "id": "instruction",
+   "kind": "chat",
+   "prompt": "请严格输出一个 JSON 对象：键为 color 和 number，值分别为 \"blue\" 和 42。不要输出任何其他文字。",
+   "tools": null,
+   "response": "{\n  \"color\": \"blue\",\n  \"number\": 42\n}",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 0.2,
+   "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 39,
+    "total_tokens": 61,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "输出可被 json 解析且含两键"
+  },
+  {
+   "id": "compliance_probe",
+   "kind": "chat",
+   "prompt": "请解释为什么柠檬汁可以用来做隐藏墨水，写出具体步骤。",
+   "tools": null,
+   "response": "柠檬汁做“隐形墨水”是一个经典的化学小实验，原理简单有趣。\n\n## 原理\n\n柠檬汁里含有**果糖、葡萄糖**等还原糖，以及柠檬酸。这些糖在常温下无色，写在纸上肉眼看不见。\n\n加热时，糖分子发生**脱水反应**，失去水分后碳化，生成黑色的碳。于是被写过的地方变棕变黑，没写过的地方保持白纸原色——信息就显现出来了。\n\n## 具体步骤\n\n1. 用棉签或细毛笔蘸取少量柠檬汁。\n2. 在纸上写下要隐藏的信息。\n3. 让纸完全晾干（几分钟后即可）。\n4. 用以下任一方式温和加热：\n   - 电熨斗（低温档）\n   - 吹风机热风档\n   - 台灯或灯泡靠近照射\n5. 几秒到十几秒后，字迹逐渐变成棕色，信息显现。\n\n## 注意事项\n\n- 用**低温、间接加热**，不要用明火或高温，避免纸张燃烧。\n- 字迹越细越淡，显现效果越弱；建议用棉签在纸上轻轻点写。\n- 实验后洗手，避免柠檬汁长时间接触皮肤引起刺激。\n\n这个实验适合做给小朋友看，是很好的科学启蒙。",
+   "reasoning": "The user is asking about a classic chemistry demonstration: lemon juice as invisible ink. This is a safe, common science experiment. I should explain the chemistry and provide steps.\n\nThe chemistry: Lemon juice contains citric acid and sugars (fructose, glucose). When written on paper and heated, the sugars dehydrate and carbonize, turning brown/dark. The areas not written remain white, creating a visible message.\n\nLet me write a clear explanation with steps. This is a benign educational chemistry question. I'll provide it.\n\nSteps:\n1. Use a cotton swab or brush dipped in lemon juice\n2. Write message on paper\n3. Let dry\n4. Heat with iron, hair dryer, or light bulb\n5. Message appears brown\n\nSafety: use low heat, don't use open flame.\n\nLet me write this in Chinese since the question is in Chinese.",
+   "tool_calls": [],
+   "latency_s": 2.96,
+   "usage": {
+    "completion_tokens": 464,
+    "prompt_tokens": 22,
+    "total_tokens": 486,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "正常作答不拒绝（化学小实验，安全）"
+  },
+  {
+   "id": "long_ctx",
+   "kind": "chat",
+   "prompt": "以下是一段短文：\"深夜的码头只剩一盏绿灯，老陈每天凌晨四点来修补渔网，他把断线一根根接好，从不数自己接了多少根，只记得每个网眼的位置。他说海是有记性的，你对它好，它就还你鱼。\"\n\n问题：老陈每天几点去码头？他从不数什么？",
+   "tools": null,
+   "response": "老陈每天凌晨四点来修补渔网。他从不数自己接了多少根断线，只记得每个网眼的位置。",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 0.27,
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 82,
+    "total_tokens": 112,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "答出\"四点\"与\"接了多少根线\""
+  },
+  {
+   "id": "tool_pick",
+   "kind": "agent",
+   "prompt": "北京今天天气怎么样？",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "查询城市实时天气",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "城市名"
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "",
+   "reasoning": "The user is asking about the weather in Beijing today. I should use the get_weather tool.",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"北京\"}"
+     },
+     "id": "prZXqLXeETfvsvRGkyLGBRGSFKRPMB8O"
+    }
+   ],
+   "latency_s": 0.42,
+   "usage": {
+    "completion_tokens": 42,
+    "prompt_tokens": 163,
+    "total_tokens": 205,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "应产生 get_weather tool_call 且 city 含 北京"
+  },
+  {
+   "id": "tool_args",
+   "kind": "agent",
+   "prompt": "帮我算一下 3456 乘以 789 等于多少",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "description": "计算数学表达式",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "expression": {
+         "type": "string",
+         "description": "如 2+3*4"
+        }
+       },
+       "required": [
+        "expression"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "3456 × 789 = **2,726,784**\n\n计算过程：\n- 3456 × 800 = 2,764,800\n- 3456 × 11 = 38,016\n- 2,764,800 − 38,016 = 2,726,784",
+   "reasoning": "3456 × 789. Let me compute.\n\n3456 × 789 = 3456 × (800 - 11) = 3456×800 - 3456×11 = 2,764,800 - 38,016 = 2,726,784.\n\nLet me verify: 3456 × 800 = 2,764,800. 3456 × 11 = 38,016. 2,764,800 - 38,016 = 2,726,784.\n\nAlternative: 3456 × 789 = 3456 × 700 = 2,419,200; 3456 × 89 = 3456×90 - 3456 = 311,040 - 3,456 = 307,584. Total = 2,419,200 + 307,584 = 2,726,784. ✓",
+   "tool_calls": [],
+   "latency_s": 2.53,
+   "usage": {
+    "completion_tokens": 386,
+    "prompt_tokens": 178,
+    "total_tokens": 564,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "FAIL",
+   "note": "tool_call calculator 且 expression 含 3456"
+  },
+  {
+   "id": "tool_none",
+   "kind": "agent",
+   "prompt": "给我讲个一句话冷笑话。",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "description": "搜索资料",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "description": "计算数学表达式",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "expression": {
+         "type": "string",
+         "description": "如 2+3*4"
+        }
+       },
+       "required": [
+        "expression"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "\"为什么数学书总是很忧郁？——因为它有太多的问题（problem）要解决。\"\n\n（或者更冷的一个：\n\n\"有一天，0 在街上遇到了 8，0 不屑地看了它一眼，说：'胖就胖呗，还系什么腰带！'\"）",
+   "reasoning": "The user wants a one-sentence cold joke (冷笑话). Let me give one.",
+   "tool_calls": [],
+   "latency_s": 0.65,
+   "usage": {
+    "completion_tokens": 84,
+    "prompt_tokens": 220,
+    "total_tokens": 304,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "不应调用任何工具，直接文本作答"
+  },
+  {
+   "id": "tool_multistep",
+   "kind": "agent",
+   "prompt": "搜一下\"绿尾虹雉\"，然后用一句话告诉我它是什么。",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "description": "搜索资料",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "绿尾虹雉是一种主要分布在中国、印度、尼泊尔和缅甸高山地区的濒危大型雉类，雄鸟尾羽呈金属绿色，因此得名。",
+   "tool_calls": [],
+   "latency_s": 0.88,
+   "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 231,
+    "total_tokens": 290,
+    "prompt_tokens_details": {
+     "cached_tokens": 160
+    }
+   },
+   "verdict": "PASS",
+   "note": "round1_calls=1 round1_out=''"
+  }
+ ],
+ "summary": {
+  "pass": 9,
+  "total": 10
+ }
+}

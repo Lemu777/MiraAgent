@@ -1,0 +1,24 @@
+### 9B (MiMo-V2.6-Distill-Qwen-9B-heretic) QLoRA SFT — 视觉/视频塔冻结自动保留
+model_name_or_path: /root/autodl-tmp/g2b/models/mimo-9b-heretic
+template: qwen3
+dataset: g2b_sft_30m
+dataset_dir: /root/autodl-tmp/g2b/data
+cutoff_len: 32768
+packing: true
+finetuning_type: lora
+lora_rank: 64
+lora_alpha: 128
+lora_dropout: 0.05
+quantization_bit: 4
+quantization_method: bitsandbytes
+learning_rate: 5.0e-5
+num_train_epochs: 2
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+gradient_checkpointing: true
+bf16: true
+logging_steps: 20
+save_strategy: "no"
+output_dir: /root/autodl-tmp/g2b/saves/g2b-9b
+plot_loss: false
+HF_HUB_OFFLINE: "1"

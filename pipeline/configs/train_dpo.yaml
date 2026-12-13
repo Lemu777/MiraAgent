@@ -1,0 +1,43 @@
+# g2b 阶段二 DPO — 执行/渲染验证构造偏好对（chosen=验证通过，rejected=失败变体）
+### model
+model_name_or_path: saves/g2b-sft     # SFT 后 merge 权重目录（或 SFT-LoRA + base 组合，试跑确认）
+trust_remote_code: true
+
+### method
+stage: dpo
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+pref_beta: 0.1
+pref_loss: sigmoid
+
+### dataset
+dataset: g2b_dpo
+template: gemma
+cutoff_len: 16384
+preprocessing_num_workers: 8
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-6
+num_train_epochs: 1
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+gradient_checkpointing: true
+flash_attn: fa2
+logging_steps: 10
+save_steps: 300
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 300
+val_size: 0.02
+early_stopping_patience: 2
+
+### output
+output_dir: saves/g2b-dpo
+report_to: none

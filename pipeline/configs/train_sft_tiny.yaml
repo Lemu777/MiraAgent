@@ -1,0 +1,19 @@
+### tiny 0.6B 端侧 agent — 全参 SFT (Qwen3-0.6B 底座替代已下架的 Tiny-Agent-a-0.5B, 同 qwen3 模板零改动)
+model_name_or_path: /root/autodl-tmp/g2b/models/qwen3-06b
+template: qwen3
+dataset: g2b_sft_12m
+dataset_dir: /root/autodl-tmp/g2b/data
+cutoff_len: 8192
+packing: true
+finetuning_type: full
+learning_rate: 1.0e-5
+num_train_epochs: 2
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+bf16: true
+logging_steps: 20
+save_strategy: "no"
+output_dir: /root/autodl-tmp/g2b/saves/g2b-tiny
+plot_loss: false
+HF_HUB_OFFLINE: "1"

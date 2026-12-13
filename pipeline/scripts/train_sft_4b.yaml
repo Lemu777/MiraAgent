@@ -1,0 +1,46 @@
+# agentcpm-4b SFT QLoRA — 学生 = openbmb/AgentCPM-Explore（Qwen3ForCausalLM 4.41B）微调版
+# GPU 阶段流程：底座准备→ 本 YAML SFT → DPO
+# 底座目录自备
+### model
+model_name_or_path: models/<your-agentcpm-base-dir>
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+
+### quantization (QLoRA NF4: 4.4B ≈ 2.4G + LoRA/优化器 ~2G + 激活 → 32GB vGPU 余量充足)
+quantization_bit: 4
+quantization_method: bitsandbytes
+quantization_dtype: nf4
+double_quantization: true
+
+### dataset（与 E2B 完全同一份自产语料 g2b_sft — 三学生共享配方）
+dataset: g2b_sft
+template: qwen3   # AgentCPM-Explore 为 Qwen3 架构；试跑第一步对照官方 chat_template.jinja 校验
+cutoff_len: 32768
+packing: true
+preprocessing_num_workers: 8
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+learning_rate: 5.0e-5
+num_train_epochs: 2
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+gradient_checkpointing: true
+flash_attn: fa2
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+
+### output
+output_dir: saves/g2b4b-sft
+report_to: none

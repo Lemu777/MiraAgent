@@ -1,0 +1,50 @@
+# g2b SFT QLoRA — LLaMA-Factory（32GB vGPU 假设；试跑 max_steps 20 验证后再放量）
+### model
+model_name_or_path: models/<your-gemma-e2b-base-dir>   # HF 权重目录（下载完成后改绝对路径）
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+
+### quantization (QLoRA: 冻结基座保护底座权重)
+quantization_bit: 4
+quantization_method: bitsandbytes
+quantization_dtype: nf4
+double_quantization: true
+
+### dataset
+dataset: g2b_sft          # dataset_info.json 里的 file 指向 data/sft_all.jsonl
+template: gemma           # Gemma4 模板名以 LLaMA-Factory 实际支持为准，试跑时确认
+cutoff_len: 32768
+packing: true
+preprocessing_num_workers: 8
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+learning_rate: 5.0e-5
+num_train_epochs: 2
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+gradient_checkpointing: true
+flash_attn: fa2
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+eval_strategy: steps
+eval_steps: 500
+per_device_eval_batch_size: 1
+val_size: 0.01
+early_stopping_patience: 2    # eval loss 连续 2 检查点回升即停（防过拟合门）
+
+### output
+output_dir: saves/g2b-sft
+plot_loss: true
+report_to: none

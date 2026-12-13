@@ -1,0 +1,27 @@
+{
+  "g2b_sft": {
+    "file_name": "data/sft_all.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "msgs"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "system_tag": "system",
+      "tool_tag": "tool"
+    }
+  },
+  "g2b_dpo": {
+    "file_name": "data/dpo_all.jsonl",
+    "formatting": "sharegpt",
+    "ranking": true,
+    "columns": {
+      "messages": "msgs",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  }
+}

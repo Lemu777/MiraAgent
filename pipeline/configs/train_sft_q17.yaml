@@ -1,0 +1,51 @@
+# Qwen3-1.7B 端侧 agent SFT QLoRA — 目标设备：双核 2GB RAM 纯 CPU（llama.cpp Q4_K_M）
+# 权重 1.1GB + KV(2k ctx) ~235MB + runtime ≈ 1.6GB < 2GB ✓
+# 语料 = g2b_sft_q17（G 工具轨 17% 加权 + agent 向配比，cutoff 8k 短上下文）
+### model
+model_name_or_path: /root/autodl-tmp/g2b/models/<your-tiny-agent-base-dir>
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+
+### quantization (QLoRA NF4)
+quantization_bit: 4
+quantization_method: bitsandbytes
+double_quantization: true
+
+### dataset
+dataset: g2b_sft_q17
+dataset_dir: /root/autodl-tmp/g2b/data
+template: qwen
+cutoff_len: 8192
+packing: true
+preprocessing_num_workers: 8
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+learning_rate: 1.0e-4
+num_train_epochs: 2
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+gradient_checkpointing: true
+flash_attn: fa2
+logging_steps: 10
+save_steps: 200
+save_total_limit: 3
+eval_strategy: steps
+eval_steps: 200
+per_device_eval_batch_size: 1
+val_size: 0.01
+
+### output
+output_dir: saves/g2b-q17-sft
+plot_loss: true
+report_to: none

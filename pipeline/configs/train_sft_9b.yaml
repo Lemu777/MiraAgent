@@ -1,0 +1,25 @@
+### 9B (MiMo-V2.6-Distill-Qwen-9B-heretic) LoRA SFT — MUSA 修订: 纯 bf16(无 bitsandbytes), cutoff 降 4096
+model_name_or_path: /root/autodl-tmp/g2b/models/mimo-9b-heretic
+template: qwen3
+dataset: g2b_sft_30m
+dataset_dir: /root/autodl-tmp/g2b/data
+cutoff_len: 4096
+packing: true
+finetuning_type: lora
+lora_rank: 64
+lora_alpha: 128
+lora_dropout: 0.05
+learning_rate: 5.0e-5
+num_train_epochs: 2
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+flash_attn: auto
+bf16: true
+logging_steps: 20
+save_strategy: steps
+save_steps: 800
+save_total_limit: 2
+output_dir: /root/autodl-tmp/g2b/saves/g2b-9b
+plot_loss: false
+HF_HUB_OFFLINE: "1"

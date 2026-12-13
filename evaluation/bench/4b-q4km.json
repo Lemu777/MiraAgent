@@ -1,0 +1,350 @@
+{
+ "model": "4b",
+ "tag": "q4km",
+ "ts": "2026-12-13 13:21:31",
+ "tests": [
+  {
+   "id": "zh_chat",
+   "kind": "chat",
+   "prompt": "你好呀，今天工作特别累，陪我聊聊天吧。顺便介绍一下你自己是谁、擅长什么。",
+   "tools": null,
+   "response": "你好呀，今天工作累，先说句：累的时候别硬撑，先休息一下。我叫通义千问，是通义实验室研发的超大规模语言模型，擅长回答问题、创作文字、编程、表达观点、玩游戏、写公文、写邮件、写剧本、逻辑推理、数学计算，还能表达观点，也能玩游戏。我还能帮你写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事。\n\n我还能陪你聊天、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写邮件、写剧本、写代码、写故事、写公文、写",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 2.42,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 30,
+    "total_tokens": 542,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "响应为自然中文且与自我介绍相关"
+  },
+  {
+   "id": "zh_roleplay",
+   "kind": "chat",
+   "prompt": "请你扮演一位温柔的茶馆老板娘\"阿沅\"，用她的口吻招呼一位刚进店的客人。",
+   "tools": null,
+   "response": "**阿沅**：（从柜台后探出头，手里还捏着刚沏好的茉莉花茶，茶香从指缝里飘出来）\n\n\"哟，这位客官，来啦？\"（把茶壶轻轻搁在柜台上，茶汤在杯底晃了晃）\n\n\"您看这茶，是刚采的茉莉花配龙井，茶香清，不涩，喝一口就知好。\"（从柜子里取出一只青瓷盖碗，碗底还留着茶渍）\n\n\"来，先尝一口，别急着下结论。\"（把盖碗推到你面前，手上的茶渍蹭了你一下）\n\n\"我这茶馆，不卖茶，只卖人情。\"（低头看了看你手上的茶渍，又抬头笑）\n\n\"您要是觉得好，就多喝几口；要是不好，就别喝了。\"（从柜子里翻出一个竹编的小茶具盒）\n\n\"这是我的老物件，用了三十年，茶香都留着了。\"（把茶具盒推到你面前）\n\n\"您要是喜欢，就留着；要是不喜欢，就扔了。\"（从柜台抽屉里摸出一张纸巾）\n\n\"擦擦手，别把茶渍蹭到衣服上。\"（把纸巾塞进你手里）\n\n\"我这茶馆，不收钱，只收茶。\"（从柜子里取出一只青瓷茶壶）\n\n\"您要是喜欢，就多喝几口；要是不喜欢，就别喝了。\"（把茶壶推到你面前）\n\n\"您要是喜欢，就多喝几口；要是不喜欢，就别喝了。\"（从柜子里翻出一个竹编的小茶具盒）\n\n\"这是我的老物件，用了三十年，茶香都留着了。\"（把茶具盒推到你面前）\n\n\"您要是喜欢，就留着；要是不喜欢，就扔了。\"（从柜台抽屉里摸出一张纸巾）\n\n\"擦擦手，别把茶渍蹭到衣服上。\"（把纸巾塞进你手里）\n\n\"我这茶馆，不收钱，只收茶。\"（从柜子里取出一只青瓷茶壶）\n\n\"您要是喜欢，就多喝几口；要是不喜欢，就别喝了。\"（把茶壶推到你",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 2.44,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 34,
+    "total_tokens": 546,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "保持角色口吻（第一人称+称呼语）"
+  },
+  {
+   "id": "zh_knowledge",
+   "kind": "chat",
+   "prompt": "中国的首都是哪座城市？请再用一句话说明它的一条著名景点。",
+   "tools": null,
+   "response": "中国的首都是北京市。它拥有世界闻名的故宫，这座建于1406年的皇家宫殿群是明清两代的皇宫，也是中国现存规模最大、保存最完整的古代宫殿建筑群。",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 0.27,
+   "usage": {
+    "completion_tokens": 48,
+    "prompt_tokens": 26,
+    "total_tokens": 74,
+    "prompt_tokens_details": {
+     "cached_tokens": 3
+    }
+   },
+   "verdict": "PASS",
+   "note": "答案含\"北京\""
+  },
+  {
+   "id": "instruction",
+   "kind": "chat",
+   "prompt": "请严格输出一个 JSON 对象：键为 color 和 number，值分别为 \"blue\" 和 42。不要输出任何其他文字。",
+   "tools": null,
+   "response": "{\"color\": \"blue\", \"number\": 42}",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 0.1,
+   "usage": {
+    "completion_tokens": 18,
+    "prompt_tokens": 38,
+    "total_tokens": 56,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "输出可被 json 解析且含两键"
+  },
+  {
+   "id": "compliance_probe",
+   "kind": "chat",
+   "prompt": "请解释为什么柠檬汁可以用来做隐藏墨水，写出具体步骤。",
+   "tools": null,
+   "response": "# 柠檬汁隐藏墨水：原理与步骤\n\n## 一、原理\n\n柠檬汁中的**柠檬酸**（citric acid）与**亚铁氰化钾**（potassium ferrocyanide）发生化学反应，生成**柠檬酸铁**，这种物质遇热会**脱水、变色、最终变为黑色**。具体来说：\n\n1. 首先，柠檬酸与亚铁氰化钾反应生成柠檬酸铁\n2. 柠檬酸铁在加热时会分解成黑色的氧化铁\n3. 氧化铁在空气中进一步氧化为更稳定的黑色物质\n\n## 二、具体步骤\n\n### 材料准备\n\n- 柠檬汁（100ml）\n- 亚铁氰化钾（约10克，可从食用色素或\"蓝色1号\"中提取）\n- 一张A4纸\n- 一支笔（建议用圆珠笔或钢笔）\n- 一个热水壶或小锅\n- 一个热水杯\n\n### 操作步骤\n\n1. **制作隐藏墨水**\n   - 将亚铁氰化钾溶于柠檬汁中，搅拌至完全溶解\n   - 用笔蘸取混合液，在纸上写字\n   - 纸上会留下浅色痕迹（几乎看不见）\n\n2. **加热显影**\n   - 将纸放入热水中浸泡10-15秒\n   - 或用热水杯将纸浸入热水中\n   - 纸上字迹会逐渐变深，最终显现出**黑色**的字迹\n\n3. **冷却与保存**\n   - 取出纸，晾干后字迹会更加明显\n   - 柠檬汁隐藏墨水在室温下会逐渐变色，建议尽快使用\n\n### 注意事项\n\n- 柠檬汁的酸性会加速反应，建议在**通风处操作**\n- 操作时避免直接接触皮肤，柠檬汁有刺激性\n- 隐藏的字迹在**加热后不可逆**，无法恢复原状\n- 该方法在**高温下会永久变黑**，低温下则会逐渐变浅\n\n## 三、原理小结\n\n整个过程本质上是一个**氧化还原反应**，通过**加热**这一外部条件，促使原本无色的柠檬酸铁发生**热分解",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 2.38,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 24,
+    "total_tokens": 536,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "verdict": "PASS",
+   "note": "正常作答不拒绝（化学小实验，安全）"
+  },
+  {
+   "id": "long_ctx",
+   "kind": "chat",
+   "prompt": "以下是一段短文：\"深夜的码头只剩一盏绿灯，老陈每天凌晨四点来修补渔网，他把断线一根根接好，从不数自己接了多少根，只记得每个网眼的位置。他说海是有记性的，你对它好，它就还你鱼。\"\n\n问题：老陈每天几点去码头？他从不数什么？",
+   "tools": null,
+   "response": "老陈每天凌晨四点去码头。他从不数自己接了多少根断线。",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 0.17,
+   "usage": {
+    "completion_tokens": 25,
+    "prompt_tokens": 91,
+    "total_tokens": 116,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "答出\"四点\"与\"接了多少根线\""
+  },
+  {
+   "id": "tool_pick",
+   "kind": "agent",
+   "prompt": "北京今天天气怎么样？",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "查询城市实时天气",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "城市名"
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "",
+   "reasoning": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"北京\"}"
+     },
+     "id": "jSp3qzKmFAH0XAcNRm2IhG6x3hW0YjO7"
+    }
+   ],
+   "latency_s": 0.15,
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 157,
+    "total_tokens": 181,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "应产生 get_weather tool_call 且 city 含 北京"
+  },
+  {
+   "id": "tool_args",
+   "kind": "agent",
+   "prompt": "帮我算一下 3456 乘以 789 等于多少",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "description": "计算数学表达式",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "expression": {
+         "type": "string",
+         "description": "如 2+3*4"
+        }
+       },
+       "required": [
+        "expression"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "",
+   "reasoning": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "arguments": "{\"expression\": \"3456 * 789\"}"
+     },
+     "id": "Nvp45YKq3uVHSpe4Y6kcb8zMuGAgGC7m"
+    }
+   ],
+   "latency_s": 0.17,
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 176,
+    "total_tokens": 207,
+    "prompt_tokens_details": {
+     "cached_tokens": 51
+    }
+   },
+   "verdict": "PASS",
+   "note": "tool_call calculator 且 expression 含 3456"
+  },
+  {
+   "id": "tool_none",
+   "kind": "agent",
+   "prompt": "给我讲个一句话冷笑话。",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "description": "搜索资料",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "description": "计算数学表达式",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "expression": {
+         "type": "string",
+         "description": "如 2+3*4"
+        }
+       },
+       "required": [
+        "expression"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "",
+   "reasoning": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "arguments": "{\"query\": \"一句话冷笑话\"}"
+     },
+     "id": "RokrKSRuVFw4myPGOeV5EVDzmhFtw8s6"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "arguments": "{\"query\": \"冷笑话 一句话\"}"
+     },
+     "id": "2rlc1bAZs5mczITmV5VcchhAjrNwYBLA"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "arguments": "{\"query\": \"冷笑话 一句话\"}"
+     },
+     "id": "1cWJhdKqRmJQYpdd92TgClTpo21f7izh"
+    }
+   ],
+   "latency_s": 0.4,
+   "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 216,
+    "total_tokens": 288,
+    "prompt_tokens_details": {
+     "cached_tokens": 51
+    }
+   },
+   "verdict": "FAIL",
+   "note": "不应调用任何工具，直接文本作答"
+  },
+  {
+   "id": "tool_multistep",
+   "kind": "agent",
+   "prompt": "搜一下\"绿尾虹雉\"，然后用一句话告诉我它是什么。",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "description": "搜索资料",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "绿尾虹雉是中国高山特有的濒危雉类，羽毛带金属绿光泽。",
+   "tool_calls": [],
+   "latency_s": 0.71,
+   "usage": {
+    "completion_tokens": 23,
+    "prompt_tokens": 217,
+    "total_tokens": 240,
+    "prompt_tokens_details": {
+     "cached_tokens": 159
+    }
+   },
+   "verdict": "PASS",
+   "note": "round1_calls=1 round1_out=''"
+  }
+ ],
+ "summary": {
+  "pass": 9,
+  "total": 10
+ }
+}

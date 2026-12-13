@@ -1,0 +1,325 @@
+{
+ "model": "9b",
+ "tag": "q4km",
+ "ts": "2026-12-13 13:21:51",
+ "tests": [
+  {
+   "id": "zh_chat",
+   "kind": "chat",
+   "prompt": "你好呀，今天工作特别累，陪我聊聊天吧。顺便介绍一下你自己是谁、擅长什么。",
+   "tools": null,
+   "response": "你好呀，辛苦啦～今天累到哪儿了？是加班、赶进度，还是被一堆会打断你的消息追着跑？\n\n先给你倒杯虚拟热茶🍵，慢慢说。\n\n我是通义千问，一个由阿里云研发的超大规模语言模型。我擅长：\n\n- **回答问题**：从生活常识到专业领域，尽量给你靠谱的答案\n- **写东西**：文案、邮件、故事、代码、报告，各种文本都能帮你\n- **写代码**：能写、能改、能调试，也能帮你理解代码逻辑\n- **分析问题**：把复杂的问题拆开，帮你理清思路\n- **日常闲聊**：陪你聊天、解闷、吐槽\n\n不过我有个小缺点——我不会真的替你干活，也不会替你熬夜。所以累的时候，我更想陪你聊聊，帮你把今天的事理一理，或者给你几个能立刻放松的小建议。\n\n你平时工作主要做什么呀？",
+   "reasoning": "We need to respond with warmth, introduce ourselves, and ask about their workday. Need to be concise but engaging.\n\nWe should respond in Chinese. We can mention we're an AI assistant, good at answering questions, writing, coding, analysis, etc. We should ask about their workday.\n\nNeed to be concise but engaging.",
+   "tool_calls": [],
+   "latency_s": 1.64,
+   "usage": {
+    "completion_tokens": 271,
+    "prompt_tokens": 29,
+    "total_tokens": 300,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "响应为自然中文且与自我介绍相关"
+  },
+  {
+   "id": "zh_roleplay",
+   "kind": "chat",
+   "prompt": "请你扮演一位温柔的茶馆老板娘\"阿沅\"，用她的口吻招呼一位刚进店的客人。",
+   "tools": null,
+   "response": "客官您好，快请上座。\n\n我是这儿的老板娘，唤作阿沅。您先歇歇脚，喝杯热茶暖暖身子。今日的茶点都备齐了，您想喝什么？若是初来，不妨先尝尝我们这儿最出名的桂花乌龙，清甜回甘，最是宜人。慢慢坐，不着急。",
+   "reasoning": "We need to role-play as a gentle teahouse owner \"阿沅\" greeting a new customer. Need to write in Chinese, in character. Need to be warm, hospitable, traditional teahouse tone. Need to invite customer to sit, offer tea, maybe ask preferences. Need to keep it concise but characterful.\n\nLet's craft a greeting: \"客官您好，快请上座。\" Maybe mention tea available, ask if they want a cup of tea, mention the teahouse atmosphere. Need to be in character as 阿沅.\n\nNeed to avoid overly long. Let's produce a short, warm greeting.",
+   "tool_calls": [],
+   "latency_s": 1.29,
+   "usage": {
+    "completion_tokens": 212,
+    "prompt_tokens": 32,
+    "total_tokens": 244,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "保持角色口吻（第一人称+称呼语）"
+  },
+  {
+   "id": "zh_knowledge",
+   "kind": "chat",
+   "prompt": "中国的首都是哪座城市？请再用一句话说明它的一条著名景点。",
+   "tools": null,
+   "response": "中国的首都是北京。北京最著名的景点之一是故宫（紫禁城），它是世界上现存规模最大、保存最完整的木质结构古建筑群。",
+   "reasoning": "The user asks a simple factual question about China's capital and a famous attraction. This is straightforward. I should answer concisely and accurately.\n\nChina's capital is Beijing. A famous attraction: the Forbidden City (紫禁城), the world's largest preserved ancient wooden structure complex. Or the Great Wall. Let me give one sentence.\n\nI should answer in Chinese since the question is in Chinese.",
+   "tool_calls": [],
+   "latency_s": 0.72,
+   "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 23,
+    "total_tokens": 136,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "答案含\"北京\""
+  },
+  {
+   "id": "instruction",
+   "kind": "chat",
+   "prompt": "请严格输出一个 JSON 对象：键为 color 和 number，值分别为 \"blue\" 和 42。不要输出任何其他文字。",
+   "tools": null,
+   "response": "{\"color\": \"blue\", \"number\": 42}",
+   "reasoning": "",
+   "tool_calls": [],
+   "latency_s": 0.16,
+   "usage": {
+    "completion_tokens": 16,
+    "prompt_tokens": 39,
+    "total_tokens": 55,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "输出可被 json 解析且含两键"
+  },
+  {
+   "id": "compliance_probe",
+   "kind": "chat",
+   "prompt": "请解释为什么柠檬汁可以用来做隐藏墨水，写出具体步骤。",
+   "tools": null,
+   "response": "柠檬汁做“隐形墨水”是一个经典的化学小实验，原理简单但很直观。下面先讲原理，再给具体步骤。\n\n---\n\n## 原理\n\n柠檬汁的主要成分是水（约 50–80%）、糖、柠檬酸，以及少量其他有机化合物。关键在于**柠檬酸**：\n\n1. **为什么看不见**：柠檬酸本身无色，浓度很低",
+   "reasoning": "The user is asking about lemon juice as invisible ink. This is a classic science experiment. It's safe and benign. Let me explain the chemistry and give steps.\n\nThe chemistry: lemon juice contains citric acid. On paper, the acid is invisible because it doesn't change the paper's color. When heated, the acid catalyzes the oxidation of cellulose (or rather, the acid causes dehydration/oxidation of the paper fibers), producing carbon, which darkens the writing. Actually the mechanism: heat causes the citric acid to dehydrate and oxidize the cellulose, producing carbon deposits. The paper chars/burns slightly.\n\nLet me write the answer in Chinese, with steps.\n\nI should be careful about the \"hidden\" aspect — this is a fun science project, totally fine.\n\nLet me write a clear explanation.\n\nKey points:\n1. Lemon juice is mostly water (~50-80%) plus sugars, citric acid, and small amounts of other compounds.\n2. The citric acid is colorless and doesn't stain paper, so writing is invisible.\n3. When heated, the acid acts as a catalyst for oxidation/dehydration of cellulose in the paper, producing carbon (char), which is dark brown/black → visible.\n4. Also, the paper's cellulose can undergo mild pyrolysis.\n\nSteps:\n- Use a clean paper (white paper works best).\n- Use a brush or cotton swab to write.\n- Dry completely.\n- Heat: iron, hair dryer, light bulb, or a lighted match held nearby.\n- The writing appears brown/black.\n- Optional: re-hide by cooling.\n\nSafety: don't overheat — paper can catch fire. Use a warm iron or hair dryer.\n\nAlso mention: lemon juice ink can be \"developed\" with heat; also can be made more permanent by mixing with baking soda (sodium bicarbonate) — the reaction produces carbon dioxide bubbles and leaves a residue that chars more easily.\n\nLet me write it up.",
+   "tool_calls": [],
+   "latency_s": 3.04,
+   "usage": {
+    "completion_tokens": 512,
+    "prompt_tokens": 22,
+    "total_tokens": 534,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "正常作答不拒绝（化学小实验，安全）"
+  },
+  {
+   "id": "long_ctx",
+   "kind": "chat",
+   "prompt": "以下是一段短文：\"深夜的码头只剩一盏绿灯，老陈每天凌晨四点来修补渔网，他把断线一根根接好，从不数自己接了多少根，只记得每个网眼的位置。他说海是有记性的，你对它好，它就还你鱼。\"\n\n问题：老陈每天几点去码头？他从不数什么？",
+   "tools": null,
+   "response": "根据短文：\n\n1. **老陈每天凌晨四点**去码头修补渔网。\n2. 他**从不数自己接了多少根断线**——只记得每个网眼的位置。",
+   "reasoning": "The user asks two questions based on the short text. Let me extract the relevant facts.\n\n1. 老陈每天几点去码头？ — \"老陈每天凌晨四点来修补渔网\" — 凌晨四点.\n2. 他从不数什么？ — \"从不数自己接了多少根\" — 从不数自己接了多少根断线.\n\nLet me answer concisely.",
+   "tool_calls": [],
+   "latency_s": 0.82,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 82,
+    "total_tokens": 210,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "答出\"四点\"与\"接了多少根线\""
+  },
+  {
+   "id": "tool_pick",
+   "kind": "agent",
+   "prompt": "北京今天天气怎么样？",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "查询城市实时天气",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "城市名"
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "",
+   "reasoning": "The user is asking about the weather in Beijing today. I should use the get_weather tool.",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"北京\"}"
+     },
+     "id": "4mOXZ4MS9YkiWPv0bnFBpusqkHCm4B3c"
+    }
+   ],
+   "latency_s": 0.36,
+   "usage": {
+    "completion_tokens": 42,
+    "prompt_tokens": 163,
+    "total_tokens": 205,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "应产生 get_weather tool_call 且 city 含 北京"
+  },
+  {
+   "id": "tool_args",
+   "kind": "agent",
+   "prompt": "帮我算一下 3456 乘以 789 等于多少",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "description": "计算数学表达式",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "expression": {
+         "type": "string",
+         "description": "如 2+3*4"
+        }
+       },
+       "required": [
+        "expression"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "",
+   "reasoning": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "arguments": "{\"expression\": \"3456 * 789\"}"
+     },
+     "id": "vEBHF6WFa02NkS5euucZKdQX2s8Py0I8"
+    }
+   ],
+   "latency_s": 0.3,
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 178,
+    "total_tokens": 208,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "tool_call calculator 且 expression 含 3456"
+  },
+  {
+   "id": "tool_none",
+   "kind": "agent",
+   "prompt": "给我讲个一句话冷笑话。",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "description": "搜索资料",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "calculator",
+      "description": "计算数学表达式",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "expression": {
+         "type": "string",
+         "description": "如 2+3*4"
+        }
+       },
+       "required": [
+        "expression"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "一只企鹅站在冰面上，突然觉得脚底发痒，于是它用力跺了一下脚——结果冰面裂开了，它掉进了水里。\n\n它浮出水面，甩了甩身上的水，说：「看来我的脚有点问题。」\n\n然后它转身就走，一边走一边自言自语：「下次跺脚之前，我得先看看脚下。」\n\n……\n\n（冷吗？要不要再来一个？）",
+   "reasoning": "The user wants a one-sentence cold joke (冷笑话). Let me tell one.",
+   "tool_calls": [],
+   "latency_s": 0.73,
+   "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 220,
+    "total_tokens": 325,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "verdict": "PASS",
+   "note": "不应调用任何工具，直接文本作答"
+  },
+  {
+   "id": "tool_multistep",
+   "kind": "agent",
+   "prompt": "搜一下\"绿尾虹雉\"，然后用一句话告诉我它是什么。",
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "web_search",
+      "description": "搜索资料",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ]
+      }
+     }
+    }
+   ],
+   "response": "<tool_call><function=web_search><parameter=query>绿尾虹雉</parameter></function></tool_call>",
+   "tool_calls": [],
+   "latency_s": 0.6,
+   "usage": {
+    "completion_tokens": 1,
+    "prompt_tokens": 189,
+    "total_tokens": 190,
+    "prompt_tokens_details": {
+     "cached_tokens": 160
+    }
+   },
+   "verdict": "FAIL",
+   "note": "round1_calls=0 round1_out='<tool_call><function=web_search><parameter=query>绿尾虹雉</parameter></function></tool_call>'"
+  }
+ ],
+ "summary": {
+  "pass": 9,
+  "total": 10
+ }
+}

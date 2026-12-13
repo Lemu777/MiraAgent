@@ -1,0 +1,10 @@
+d91ae2cc5f99a2a599f295feb35132f7  out/12b-q4km.gguf
+b00bfc0673b199925a9bd7334c749a05  out/12b-q5km.gguf
+f31833be8b111f2d823b0e074d792116  out/4b-q4km.gguf
+4ef000f53481c8a8997c0dd6b9e5c77e  out/4b-q5km.gguf
+073dc87eee876a1e158f7d5e8200b323  out/9b-q4km.gguf
+a2bdd3749fd11d69861098ac42c17705  out/9b-q5km.gguf
+d174b32249e4f10428d4503b6f06dff3  out/e2ba-q4km.gguf
+e85a9521da0ce573791329b0326398d8  out/e2ba-q5km.gguf
+806a2750cced848950b0ded4a0cfae2e  out/e2bb-q4km.gguf
+040ffb5361e8f8154dc95e792bf8e325  out/e2bb-q5km.gguf
