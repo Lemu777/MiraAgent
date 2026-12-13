@@ -6,7 +6,7 @@
 
 **MiraAgent** is a family of highly human-like, agent-optimized Chinese LLMs, post-trained from open-source base models and shipped as lightweight GGUF builds that run anywhere — from laptops to GPU servers.
 
-The family covers 5 sizes (2.6B effective → 12.9B), each released in two quantizations (Q4_K_M / Q5_K_M), with LoRA adapters for continued training, a full reproducible training pipeline, and an evaluation suite.
+The family covers 5 sizes (2.6B effective → 12.9B) across two generations of the E2B line, each released in two quantizations (Q4_K_M / Q5_K_M), with LoRA adapters for continued training, a full reproducible training pipeline, and an evaluation suite.
 
 > Sibling project: [MiraChat](https://github.com/Lemu777) — chat-focused line by the same team.
 
@@ -21,11 +21,11 @@ The family covers 5 sizes (2.6B effective → 12.9B), each released in two quant
 
 | Model | Base family | Params | Q4_K_M score* | Q5_K_M score* | Avg latency* |
 |---|---|---|---|---|---|
-| **Mira-4B** | AgentCPM-Explore (Qwen3 arch) | 4.4B | 9/10 | 10/10 | 0.9 s |
-| **Mira-9B** | MiMo-9B | 8.8B | 9/10 | 9/10 | 1.1 s |
-| **Mira-E2B-A** | Gemma-E2B (coder-distill) | 2.6B | 9/10 | 8/10 | 1.5 s |
-| **Mira-E2B-B** | Gemma-E2B (official) | 2.6B | 9/10 | 9/10 | 1.5 s |
-| **Mira-12B** | Gemma-arch flagship | 12.9B | 6/10 | 7/10 | 1.7 s |
+| **Mira-4B** | Qwen3 | 4.4B | 9/10 | 10/10 | 0.9 s |
+| **Mira-9B** | Qwen3.5 | 8.8B | 9/10 | 9/10 | 1.1 s |
+| **Mira-E2B-v1** | Gemma | 2.6B | 9/10 | 8/10 | 1.5 s |
+| **Mira-E2B-v2** | Gemma | 2.6B | 9/10 | 9/10 | 1.5 s |
+| **Mira-12B** | Gemma | 12.9B | 6/10 | 7/10 | 1.7 s |
 
 \* Internal 10-task Chinese agent benchmark (chat / role-play / knowledge / instruction / compliance / long-context / 5 tool-use tasks), single NVIDIA H20, llama.cpp. Raw per-task records are in [`evaluation/bench/`](evaluation/bench/), full HTML report in [`evaluation/REPORT.html`](evaluation/REPORT.html).
 
@@ -84,4 +84,4 @@ All model files are attached to GitHub Releases as split volumes (GitHub's 2 GB 
 
 ## Acknowledgements
 
-Built on LlamaFactory, llama.cpp, and open base models from the Qwen / Gemma / MiMo / AgentCPM families. Thanks to their authors.
+Built on LlamaFactory, llama.cpp, and open base models from the Qwen / Gemma families. Thanks to their authors.

@@ -9,8 +9,8 @@ Per release:
 
 | Artifact | Contents |
 |---|---|
-| `Mira-{4B,9B,E2BA,E2BB,12B}-q4_k_m.gguf.part-*` | GGUF build, Q4_K_M quantization |
-| `Mira-{4B,9B,E2BA,E2BB,12B}-q5_k_m.gguf.part-*` | GGUF build, Q5_K_M quantization |
+| `Mira-{4B,9B,E2B-v1,E2B-v2,12B}-q4_k_m.gguf.part-*` | GGUF build, Q4_K_M quantization |
+| `Mira-{4B,9B,E2B-v1,E2B-v2,12B}-q5_k_m.gguf.part-*` | GGUF build, Q5_K_M quantization |
 | `mira-lora-{4b,9b,e2ba,e2bb,12b}.lora.tgz.part-*` | LoRA adapter (LlamaFactory format, continued-training-ready) |
 | `PARTS_MD5.txt` | MD5 checksums for every volume |
 

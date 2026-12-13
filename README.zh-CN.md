@@ -6,7 +6,7 @@
 
 **MiraAgent** 是一组拟人度极高、Agent 能力特别优化的中文大模型家族，基于开源底座后训练，以轻量 GGUF 双量化发布，从笔记本到 GPU 服务器均可运行。
 
-家族覆盖 5 个尺寸（有效 2.6B → 12.9B），每个提供 Q4_K_M / Q5_K_M 两种量化，附带可继续训练的 LoRA 权重、完整可复现训练产线与评测套件。
+家族覆盖 5 个尺寸（有效 2.6B → 12.9B，E2B 线已迭代两代），每个提供 Q4_K_M / Q5_K_M 两种量化，附带可继续训练的 LoRA 权重、完整可复现训练产线与评测套件。
 
 > 姊妹项目：[MiraChat](https://github.com/Lemu777) —— 同团队的对话向产品线。
 
@@ -21,11 +21,11 @@
 
 | 模型 | 底座家族 | 参数量 | Q4_K_M 得分* | Q5_K_M 得分* | 平均延迟* |
 |---|---|---|---|---|---|
-| **Mira-4B** | AgentCPM-Explore（Qwen3 架构） | 4.4B | 9/10 | 10/10 | 0.9 s |
-| **Mira-9B** | MiMo-9B | 8.8B | 9/10 | 9/10 | 1.1 s |
-| **Mira-E2B-A** | Gemma-E2B（coder 蒸馏） | 2.6B | 9/10 | 8/10 | 1.5 s |
-| **Mira-E2B-B** | Gemma-E2B（官方） | 2.6B | 9/10 | 9/10 | 1.5 s |
-| **Mira-12B** | Gemma 架构旗舰 | 12.9B | 6/10 | 7/10 | 1.7 s |
+| **Mira-4B** | Qwen3 | 4.4B | 9/10 | 10/10 | 0.9 s |
+| **Mira-9B** | Qwen3.5 | 8.8B | 9/10 | 9/10 | 1.1 s |
+| **Mira-E2B-v1** | Gemma | 2.6B | 9/10 | 8/10 | 1.5 s |
+| **Mira-E2B-v2** | Gemma | 2.6B | 9/10 | 9/10 | 1.5 s |
+| **Mira-12B** | Gemma | 12.9B | 6/10 | 7/10 | 1.7 s |
 
 \* 内部 10 题中文 Agent 评测（闲聊 / 角色扮演 / 知识 / 指令遵循 / 常识问答 / 长上下文 / 5 项工具调用任务），单卡 NVIDIA H20，llama.cpp。逐题原始记录见 [`evaluation/bench/`](evaluation/bench/)，完整 HTML 报告见 [`evaluation/REPORT.html`](evaluation/REPORT.html)。
 
@@ -84,4 +84,4 @@ print(r.choices[0].message.content)
 
 ## 致谢
 
-基于 LlamaFactory、llama.cpp 及 Qwen / Gemma / MiMo / AgentCPM 系开源底座构建，感谢相应作者。
+基于 LlamaFactory、llama.cpp 及 Qwen / Gemma 系开源底座构建，感谢相应作者。
