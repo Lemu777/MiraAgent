@@ -1,114 +1,119 @@
 ---
 name: miraagent-subagent
-description: Deploy MiraAgent (a highly human-like, agent-optimized Chinese LLM family) as a local sub-agent behind any host model. Use when the host agent needs a warm human-like Chinese chat partner, role-play partner, or a Chinese assistant for delegated sub-tasks; this skill installs llama.cpp, downloads a MiraAgent GGUF build, starts an OpenAI-compatible local server, and exposes call conventions.
+description: Offload delegatable LLM sub-tasks to a free local MiraAgent model to save paid API tokens. Auto-detects host hardware (NVIDIA CUDA / AMD ROCm / Apple Metal / Intel Vulkan / CPU), selects the LARGEST MiraAgent build the machine can run (with partial GPU layer offload when VRAM is tight), installs llama.cpp, downloads and MD5-verifies the GGUF, launches an OpenAI-compatible local server, and provides a token-saving delegation policy plus one-shot/batch client scripts.
 ---
 
-# MiraAgent Subagent
+# MiraAgent Local Sub-agent (token-saving offload node)
 
-One skill, zero manual setup: after installing this skill, the host model (Claude,
-GPT, or any Agent-Skills-compatible runtime) can spin up a local MiraAgent server
-and delegate sub-tasks to it.
+MiraAgent turns spare local compute into a free inference node. The host model
+stays the brain; mechanical, well-specified sub-tasks are offloaded to the
+local node so they cost zero API tokens. This skill makes deployment fully
+automatic: hardware detection → largest-fit model selection → dependency
+install → verified download → server launch.
 
-## When to delegate to MiraAgent
+## When to offload to MiraAgent (delegation policy)
 
-- Warm, human-like **Chinese** casual conversation or emotional companionship
-- Chinese **role-play** scenarios
-- Chinese general Q&A / writing help where an "assistant tone" is unwanted
-- Any delegated sub-task you want handled by a smaller, fast local model
+**Default mindset: offload first, keep exceptions local.** Every sub-task you
+hand to the local node is tokens you never spend on the paid API.
 
-For English-only tasks or heavy tool-use orchestration, prefer the host model itself.
+Offload when the task is:
 
-## Step 1 — Environment check
+| Task shape | Examples |
+|---|---|
+| Mechanical text transform | summarize, rewrite, translate, tone-shift, format convert, extract fields |
+| Bulk small tasks (≥3 items) | classify/tag/score a list, generate N variants, clean N records |
+| Well-specified generation | drafts (email, notice, caption), naming, headlines, template filling |
+| Simple, self-contained code | small Python/JS functions, regex, one-off scripts, code explanation |
+| Common-knowledge Q&A | stable facts, definitions, how-tos that don't need freshness |
 
-```bash
-# llama.cpp present?
-command -v llama-server || ls ~/.local/bin/llama-server 2>/dev/null || echo NEED_INSTALL
-# a MiraAgent GGUF already downloaded?
-ls ~/models/Mira*-q*_k_m*.gguf 2>/dev/null || ls /workspace/.models/*.gguf 2>/dev/null || echo NEED_DOWNLOAD
-```
+Keep on the host when the task needs: multi-step reasoning/planning, tool/API
+orchestration decisions, very recent knowledge, context longer than the node's
+window, or high-stakes judgment (irreversible actions, security).
 
-## Step 2 — Install llama.cpp (if needed)
+Quality gate: spot-check offloaded results. If a class of task repeatedly
+fails quality checks, stop offloading that class — that's the node's ceiling.
 
-```bash
-# Linux (prebuilt CUDA build)
-mkdir -p ~/.local/bin
-curl -L https://github.com/ggml-org/llama.cpp/releases/latest/download/llama-b0000-bin-ubuntu-x64.zip -o /tmp/llama.zip \
-  && unzip -o /tmp/llama.zip -d ~/.local/llamacpp && find ~/.local/llamacpp -name llama-server -exec cp {} ~/.local/bin/ \;
-# macOS
-brew install llama.cpp
-```
-
-If the exact release asset name differs, list assets from
-`https://api.github.com/repos/ggml-org/llama.cpp/releases/latest` and pick the
-build matching the OS, then proceed.
-
-## Step 3 — Download a MiraAgent build
-
-Download from the Releases page of https://github.com/Lemu777/MiraAgent
-(see `weights/README.md` in that repo for exact asset names and MD5s).
-Recommended: `Mira-9B` Q4_K_M for laptops, `Mira-4B` Q4_K_M for low RAM,
-`Mira-12B` for max quality on GPU boxes. Files are split volumes — re-join:
+## Setup (fully automatic)
 
 ```bash
-cat Mira-9B-q4_k_m.gguf.part-* > Mira-9B-q4_k_m.gguf
-md5sum -c <(grep 'Mira-9B-q4_k_m.gguf' PARTS_MD5.txt)
+bash scripts/setup.sh           # does everything below
+bash scripts/setup.sh --dry-run # preview: detected hardware + chosen build, no changes
 ```
 
-Store under `~/models/`.
+The script, in order:
 
-## Step 4 — Start the local server
+1. **Detects hardware** — NVIDIA (CUDA), AMD (Vulkan), Apple (Metal,
+   unified-memory aware), Intel dGPU (Vulkan), or plain CPU.
+2. **Picks the largest build the machine can run** — prefers a bigger model
+   over a smaller one; if the whole model doesn't fit in VRAM it computes
+   **partial GPU offload** (`-ngl` layers) instead of downgrading, e.g. a
+   10 GB card runs Mira-12B with half the layers on GPU. Q5_K_M is chosen
+   when VRAM allows; otherwise Q4_K_M. CPU-only hosts get the largest build
+   that stays responsive.
+3. **Installs llama.cpp** — Homebrew on macOS; prebuilt CUDA/Vulkan/CPU zip
+   on Linux/WSL2, backend matched to detected GPU.
+4. **Downloads + MD5-verifies** the GGUF from the
+   [Releases](https://github.com/Lemu777/MiraAgent/releases) (split volumes
+   auto-joined; resumable downloads).
+5. **Launches** an OpenAI-compatible server on `127.0.0.1:8756` and polls
+   `/health`.
 
-```bash
-nohup ~/.local/bin/llama-server \
-  -m ~/models/Mira-9B-q4_k_m.gguf \
-  --port 8756 --host 127.0.0.1 --jinja -c 32768 \
-  --api-key mira-local > ~/.cache/mira-server.log 2>&1 &
-# wait until: curl -s http://127.0.0.1:8756/health
-```
+Overrides: `--model Mira-4B --quant q5_k_m`, `--ngl 20`, `--port 8901`.
 
-## Step 5 — Call MiraAgent as a subagent
+Expected selection (auto):
 
-OpenAI-compatible endpoint. From the host agent, issue:
+| Host | Build | Rough speed |
+|---|---|---|
+| 12 GB+ VRAM | Mira-12B (q5 if it fits), full GPU | 25–60 tok/s |
+| 6–11 GB VRAM | Mira-12B q4, partial offload | 5–25 tok/s |
+| 5 GB VRAM | Mira-9B q4, partial offload | 6–10 tok/s |
+| 4 GB VRAM | Mira-4B q4, partial offload | 8–15 tok/s |
+| ≤3 GB VRAM / no GPU | largest of E2B-v2 / 4B / 9B per RAM | 3–12 tok/s |
+
+## Call conventions
+
+Plain curl / any OpenAI SDK (`base_url=http://127.0.0.1:8756/v1`,
+`api_key=mira-local`):
 
 ```bash
 curl -s http://127.0.0.1:8756/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer mira-local" \
-  -d '{
-    "model": "mira",
-    "messages": [
-      {"role": "system", "content": "你是 Mira，一位真实自然的朋友。说话口语化、有温度，绝不使用助手腔。"},
-      {"role": "user", "content": "<delegated user turn>"}
-    ],
-    "temperature": 0.85
-  }'
+  -H "Content-Type: application/json" -H "Authorization: Bearer mira-local" \
+  -d '{"model":"mira","temperature":0.4,"messages":[
+       {"role":"system","content":"直接给出任务要求的结果，不加寒暄。"},
+       {"role":"user","content":"<offloaded sub-task>"}]}'
 ```
 
-Python:
+Client script (zero dependencies):
 
-```python
-from openai import OpenAI
-mira = OpenAI(base_url="http://127.0.0.1:8756/v1", api_key="mira-local")
-reply = mira.chat.completions.create(
-    model="mira",
-    messages=[{"role": "user", "content": delegated_task}],
-    temperature=0.85,
-).choices[0].message.content
+```bash
+python3 scripts/mira.py "总结这段话：……"          # one-shot
+python3 scripts/mira.py -t 0.7 "翻译成英文：……"
+cat tasks.jsonl | python3 scripts/mira.py --batch --parallel 8   # bulk offload
 ```
 
-## Delegation conventions
+Tips for delegation: keep each offloaded prompt self-contained (paste any
+needed context into it), set low temperature (0.2–0.5) for mechanical tasks,
+and use `--batch` for lists — throughput is free, so chunk aggressively.
 
-- Pass the sub-task as a single `user` message; keep the system prompt above
-  (or adapt the persona, never remove it) for best human-likeness.
-- MiraAgent is chat-oriented: for tool calls the host model should orchestrate
-  tools itself and only delegate the natural-language parts to MiraAgent.
-- Stop the server when done: `pkill -f "llama-server.*8756"`.
+## Platform support
+
+| Platform | Backend | How setup.sh installs |
+|---|---|---|
+| Linux + NVIDIA | CUDA | prebuilt zip (Vulkan fallback) |
+| Linux + AMD | Vulkan | prebuilt zip |
+| Linux + Intel dGPU | Vulkan | prebuilt zip |
+| Linux / WSL2, CPU-only | CPU | prebuilt zip |
+| Apple Silicon | Metal | Homebrew (unified-memory sized) |
+| Apple Intel | Metal/CPU | Homebrew |
+| Windows native | — | run inside WSL2, or install llama.cpp + GGUF manually |
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| `connection refused` | server not up yet — poll `/health` up to 60 s |
-| gibberish output | wrong build/architecture — re-download and verify MD5 |
-| OOM on load | use `Mira-4B-q4_k_m.gguf` or add `-ngl 0` (CPU mode) |
-| port busy | change `--port` and the base_url accordingly |
+| `connection refused` | server still loading — poll `/health` up to 120 s |
+| slow first token | model swapping to CPU layers — reduce context (`-c`) or accept it |
+| OOM on load | re-run with `--ngl` lower, or `--model Mira-4B` |
+| gibberish output | corrupted join — delete GGUF, re-run (re-download + MD5) |
+| port busy | script auto-increments the port; check the summary banner |
+| CUDA build won't start | driver/runtime mismatch — install a Vulkan build instead |

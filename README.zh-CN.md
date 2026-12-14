@@ -46,7 +46,7 @@ print(r.choices[0].message.content)
 
 ## 让任意在线模型把 MiraAgent 当 subagent 用
 
-[`skills/miraagent-subagent/SKILL.md`](skills/miraagent-subagent/SKILL.md) 是一个开箱即用的 Agent Skill：任何支持 Agent Skills 格式的平台（Claude Code、Claude.ai 及兼容运行时）安装后，宿主模型即可自动在本机部署并调用 MiraAgent 作为它的子智能体——一个 skill，零手工配置。
+[`skills/miraagent-subagent/SKILL.md`](skills/miraagent-subagent/SKILL.md) 是一个开箱即用的 Agent Skill，适用于任何支持 Agent Skills 格式的平台（Claude Code、Claude.ai 及兼容运行时）。一条命令（`bash scripts/setup.sh`）自动探测宿主机 GPU/CPU，选出**该机器跑得动的最大尺寸 MiraAgent**（显存不够时自动按层部分 GPU offload），自动安装 llama.cpp、下载并 MD5 校验权重、启动 OpenAI 兼容本地推理节点。宿主模型随即可把可下放的子任务（摘要、翻译、批量打标、小段代码、草稿）交给本地免费算力，省下 API token；skill 内置下放判定策略（哪些任务下放、哪些留在宿主）与单发/批量客户端脚本。
 
 ## 仓库结构
 
@@ -54,7 +54,7 @@ print(r.choices[0].message.content)
 ├── README.md / README.zh-CN.md     本文件
 ├── NOTICE.md                       许可与底座模型条款
 ├── LICENSE                         CC BY-NC-ND 4.0
-├── skills/miraagent-subagent/      在线模型一键 subagent skill
+├── skills/miraagent-subagent/      本地下放节点自动部署（skill + setup + client）
 ├── pipeline/
 │   ├── scripts/                    训练 / 合成 / 合并 / 量化 / 评测脚本
 │   └── configs/                    各模型 LoRA-SFT 配置（yaml）

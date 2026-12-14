@@ -46,7 +46,7 @@ print(r.choices[0].message.content)
 
 ## Use as a subagent from any online model
 
-[`skills/miraagent-subagent/SKILL.md`](skills/miraagent-subagent/SKILL.md) is a ready-to-use Agent Skill: any agent platform that supports the Agent Skills format (Claude Code, Claude.ai, and compatible runtimes) can install it, and the host model will then deploy and call a local MiraAgent build as its sub-agent — one skill, zero manual setup.
+[`skills/miraagent-subagent/SKILL.md`](skills/miraagent-subagent/SKILL.md) is a ready-to-use Agent Skill for any Agent-Skills-compatible platform (Claude Code, Claude.ai, and compatible runtimes). One command — `bash scripts/setup.sh` — auto-detects the host GPU/CPU, selects the **largest MiraAgent build the machine can run** (falling back to partial GPU layer offload when VRAM is tight), installs llama.cpp, downloads and MD5-verifies the weights, and launches an OpenAI-compatible local node. The host model then offloads delegatable sub-tasks (summaries, translation, bulk tagging, small code, drafts) to this free local compute and saves API tokens; the skill ships a delegation policy for what to offload vs. keep, plus a one-shot/batch client.
 
 ## Repository layout
 
@@ -54,7 +54,7 @@ print(r.choices[0].message.content)
 ├── README.md / README.zh-CN.md     this file
 ├── NOTICE.md                       license & base-model terms
 ├── LICENSE                         CC BY-NC-ND 4.0
-├── skills/miraagent-subagent/      one-click sub-agent skill for online models
+├── skills/miraagent-subagent/      auto-deploy local offload node (skill + setup + client)
 ├── pipeline/
 │   ├── scripts/                    training / synthesis / merge / quant / bench
 │   └── configs/                    per-model LoRA-SFT configs (yaml)
